@@ -1,0 +1,80 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-eyebrow mono">SECURE LOGIN</div>
+            <h1 class="auth-title">Welcome back.</h1>
+            <p class="auth-subtitle">Sign in to access your campus portal.</p>
+        </div>
+
+        {{#if error}}
+        <div class="alert alert-error" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>{{error}}</span>
+        </div>
+        {{/if}}
+
+        <form class="auth-form" action="/login" method="POST" novalidate>
+
+            <div class="form-group">
+                <label class="form-label mono" for="username">USERNAME</label>
+                <input
+                    class="form-input"
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="e.g. admin"
+                    autocomplete="username"
+                    required
+                />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label mono" for="password">PASSWORD</label>
+                <div class="input-wrapper">
+                    <input
+                        class="form-input"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••••"
+                        autocomplete="current-password"
+                        required
+                    />
+                    <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">
+                        <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                <span>Sign in</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+
+        </form>
+
+        <div class="auth-hint">
+            <p class="mono">Demo credentials:</p>
+            <code>admin / password123</code>
+            <code>student_dev / dev_password</code>
+        </div>
+
+    </div>
+
+    <div class="auth-decoration" aria-hidden="true">
+        <div class="deco-ring deco-ring-1"></div>
+        <div class="deco-ring deco-ring-2"></div>
+        <div class="deco-ring deco-ring-3"></div>
+        <div class="deco-text mono">SESSION<br>SECURE<br>COOKIE<br>AUTH</div>
+    </div>
+</div>
+
+<script>
+    const togglePw = document.getElementById('togglePw');
+    const pwInput = document.getElementById('password');
+    togglePw.addEventListener('click', () => {
+        const isText = pwInput.type === 'text';
+        pwInput.type = isText ? 'password' : 'text';
+    });
+</script>
